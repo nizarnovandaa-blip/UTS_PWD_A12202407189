@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokoKita - Belanja Online</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="text/javascript" src="js/atur1.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("gambar/toko.jpg") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: #333;
+    }
+
+    /* overlay gelap supaya teks tetap terbaca */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: -1;
+    }
+
+    /* === NAVBAR === */
+    .navbar {
+      background-color: rgba(18, 93, 138, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .navbar a:hover {
+      color: #ffd700;
+    }
+
+    #clock {
+      color: white;
+      font-weight: bold;
+      margin-left: 15px;
+    }
+
+    /* === HEADER === */
+    header {
+      text-align: center;
+      color: white;
+      padding: 50px 10px;
+      background: rgba(0,0,0,0.4);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      border-bottom: 2px solid #ffd700;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+    }
+
+    header input {
+      padding: 10px 12px;
+      border-radius: 5px;
+      border: none;
+      width: 240px;
+      margin-top: 15px;
+      font-size: 1rem;
+    }
+
+    header .cart-btn {
+      background-color: #ffd700;
+      color: #125d8a;
+      border: none;
+      padding: 10px 20px;
+      margin-left: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    header .cart-btn:hover {
+      background-color: #ffcc00;
+      transform: scale(1.05);
+    }
+
+    /* === PRODUK GRID === */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 50px 10%;
+    }
+
+    .product-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .product-card h3 {
+      margin: 10px 0;
+      color: #125d8a;
+    }
+
+    .price {
+      color: #e67e22;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .add-to-cart-btn {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: #1f7acb;
+    }
+
+    /* === FORM KONTAK === */
+    .contact-section {
+      background: rgba(255,255,255,0.9);
+      padding: 50px 15px;
+      text-align: center;
+      border-top: 2px solid #ffd700;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .contact-section h2 {
+      color: #125d8a;
+      margin-bottom: 20px;
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    button[type="submit"] {
+      background-color: #125d8a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #0b4f70;
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(18, 93, 138, 0.9);
+      color: white;
+      font-weight: 500;
+      backdrop-filter: blur(5px);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="index.html">Beranda</a>
+    <a href="promo.html">Promo</a>
+    <a href="#kontak">Kontak</a>
+    <span id="clock"></span>
+  </nav>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>🛒 TokoKita</h1>
+    <input type="text" id="searchInput" placeholder="Cari produk..." />
+    <button class="cart-btn">🛍 Keranjang</button>
+  </header>
+
+  <!-- ===== PRODUK ===== -->
+  <main>
+    <div id="productList" class="product-grid">
+      <div class="product-card">
+        <img src="gambar/laptop.jpg" alt="Laptop Canggih" />
+        <h3>Laptop Canggih</h3>
+        <p class="price">Rp 8.500.000</p>
+        <button class="add-to-cart-btn">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="gambar/baju.jpg" alt="Kaos Keren" />
+        <h3>Kaos Keren</h3>
+        <p class="price">Rp 150.000</p>
+        <button class="add-to-cart-btn">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="gambar/kopi.jpg" alt="Kopi Pilihan" />
+        <h3>Kopi Biji Pilihan</h3>
+        <p class="price">Rp 80.000</p>
+        <button class="add-to-cart-btn">Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FORM KONTAK ===== -->
+  <section id="kontak" class="contact-section">
+    <h2>Hubungi Kami</h2>
+    <form id="contactForm" onsubmit="return validateForm()">
+      <label for="nama">Nama Lengkap:</label>
+      <input type="text" id="nama" placeholder="Masukkan nama Anda">
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Masukkan email Anda">
+      <label for="pesan">Pesan:</label>
+      <textarea id="pesan" rows="4" placeholder="Tulis pesan Anda di sini..."></textarea>
+      <button type="submit">Kirim Pesan</button>
+      <p id="successMsg" class="success"></p>
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 UTS - NIM: A12.2024.07189 | Nama: Muhammad Nizar Novanda</p>
+  </footer>
+
+  <!-- ===== VALIDASI FORM ===== -->
+  <script>
+    function validateForm() {
+      const nama = document.getElementById("nama").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const successMsg = document.getElementById("successMsg");
+      successMsg.textContent = "";
+
+      if (!nama || !email) {
+        alert("Nama dan email wajib diisi!");
+        return false;
+      }
+
+      if (!email.includes("@") || !email.includes(".")) {
+        alert("Format email tidak valid!");
+        return false;
+      }
+
+      successMsg.textContent = "Terima kasih! Pesan Anda berhasil dikirim.";
+      document.getElementById("contactForm").reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
